@@ -222,7 +222,7 @@ class OrderController extends Controller
         $order->payment()->create([
             'amount' => $totalAmount,
 
-            'method' =>
+            'payment_method' =>
                 $validated['payment_method'],
 
             'status' => 'pending',

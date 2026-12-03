@@ -18,6 +18,7 @@ class User extends Authenticatable
         'email',
         'phone',
         'firebase_uid',
+        'google_uid',
         'password',
         'role',
         'profile_image',

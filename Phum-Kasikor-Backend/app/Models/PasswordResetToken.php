@@ -4,14 +4,14 @@ namespace App\Models;
  
 use Illuminate\Database\Eloquent\Model;
 
-class PasswordRestToken extends Model 
+class PasswordResetToken extends Model 
 {
     public $timestamps = false;
 
     protected $fillable = [
         'user_id',
         'token',
-        'expires_at,'
+        'expires_at',
     ];
 
     protected function casts(): array

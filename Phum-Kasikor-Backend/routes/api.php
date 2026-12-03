@@ -2,9 +2,6 @@
 
 use App\Http\Controllers\Api\Admin\AdminController;
 use App\Http\Controllers\Api\Auth\AuthController;
-// LOCATION
-use App\Http\Controllers\Api\Auth\FirebaseAuthController;
-// AUTH
 use App\Http\Controllers\Api\Auth\ProfileController;
 use App\Http\Controllers\Api\Customer\CartController;
 use App\Http\Controllers\Api\Customer\CustomerController;
@@ -60,9 +57,24 @@ Route::prefix('auth')->group(function () {
         'verify',
     ]);
 
-    Route::post('/firebase/verify', [
-        FirebaseAuthController::class,
-        'verify',
+    Route::post('/resend-otp', [
+        AuthController::class,
+        'resendOtp',
+    ]);
+
+    Route::post('/forgot-password', [
+        AuthController::class,
+        'forgotPassword',
+    ]);
+
+    Route::post('/reset-password', [
+        AuthController::class,
+        'resetPassword',
+    ]);
+
+    Route::post('/google/verify', [
+        AuthController::class,
+        'verifyGoogleToken',
     ]);
 });
 
@@ -96,6 +108,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [
         AuthController::class,
         'logout',
+    ]);
+
+    Route::post('/change-password', [
+        AuthController::class,
+        'changePassword',
     ]);
 
     // ========================================================
@@ -159,6 +176,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/products/{product}', [
             CustomerProductController::class,
             'show',
+        ]);
+
+        Route::get('/products/{product}/reviews', [
+            CustomerProductController::class,
+            'reviews',
         ]);
 
         // CART

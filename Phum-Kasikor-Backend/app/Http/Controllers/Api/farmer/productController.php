@@ -99,15 +99,11 @@ class ProductController extends Controller
             'quantity_available' => ['sometimes', 'numeric', 'min:0'],
             'harvest_date' => ['nullable', 'date'],
             'farming_method' => ['nullable', 'string', 'max:100'],
+            'is_active' => ['sometimes', 'boolean'],
+            'approval_status' => ['sometimes', 'string', 'in:pending,approved,rejected'],
         ]);
 
-        $product->update(array_merge($data, [
-            'is_active' => false,
-            'approval_status' => 'pending',
-            'rejection_reason' => null,
-            'approved_by' => null,
-            'approved_at' => null,
-        ]));
+        $product->update($data);
 
         return $product;
     }
